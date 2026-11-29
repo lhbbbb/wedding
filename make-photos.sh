@@ -26,6 +26,7 @@ def save(src_name, out_name, ratio, width):
 
 print("표지 (3:4)")
 save("cover.JPG", "cover.jpg", 3/4, 1200)
+save("cover.JPG", "full/cover.jpg", 2/3, 1400)   # 눌러서 크게 볼 때 (안 자른 원본 비율)
 
 print("갤러리 (2:3, 원본 비율 그대로)")
 n = 0

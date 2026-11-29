@@ -126,6 +126,8 @@
     letter-spacing: 0.3em;
     color: var(--ink-faint);
   }
+  .cover .frame { cursor: zoom-in; }
+  .cover .frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .cover .frame img {
     position: absolute;
     inset: 0;
@@ -495,7 +497,7 @@
 
   <section class="cover">
     <p class="eyebrow">We're getting married</p>
-    <div class="frame" style="margin-top:22px"><img src="photos/cover.jpg" alt="이현빈 신연주 표지 사진" onerror="this.remove()"></div>
+    <div class="frame" id="coverPhoto" tabindex="0" role="button" aria-label="표지 사진 크게 보기" style="margin-top:22px"><img src="photos/cover.jpg" alt="이현빈 신연주 표지 사진" onerror="this.remove()"></div>
     <p class="cover-names">이현빈<span class="amp">&amp;</span>신연주</p>
     <p class="cover-date">2027 . 02 . 28 &nbsp;SUN&nbsp; 11:00 AM</p>
     <p class="cover-place">더컨벤션 송파문정 12F 그랜드볼룸홀</p>
@@ -640,6 +642,7 @@
 
 <dialog class="viewer" id="viewer" aria-label="사진 크게 보기">
   <div class="viewer-track" id="vtrack">
+    <figure><img src="photos/full/cover.jpg" alt="표지 사진" width="1400" height="2100" loading="lazy" decoding="async"></figure>
     <figure><img src="photos/full/01.jpg" alt="웨딩 사진 1" width="1400" height="2100" loading="lazy" decoding="async"></figure>
     <figure><img src="photos/full/02.jpg" alt="웨딩 사진 2" width="1400" height="2100" loading="lazy" decoding="async"></figure>
     <figure><img src="photos/full/03.jpg" alt="웨딩 사진 3" width="1400" height="2100" loading="lazy" decoding="async"></figure>
@@ -653,7 +656,7 @@
     <figure><img src="photos/full/11.jpg" alt="웨딩 사진 11" width="1400" height="2100" loading="lazy" decoding="async"></figure>
   </div>
   <div class="viewer-bar">
-    <span class="viewer-count"><b id="vnow">1</b> / 11</span>
+    <span class="viewer-count"><b id="vnow">1</b> / 12</span>
     <button type="button" id="vclose">닫기</button>
   </div>
   <button type="button" class="viewer-nav prev" id="vprev" aria-label="이전 사진">&lsaquo;</button>
@@ -735,7 +738,7 @@
   var vnow = document.getElementById("vnow");
   var vprev = document.getElementById("vprev");
   var vnext = document.getElementById("vnext");
-  if (gal && dlg && dlg.showModal && vtrack) {
+  if (gal && dlg && dlg.showModal && vtrack && document.getElementById("coverPhoto")) {
     var big = vtrack.querySelectorAll("figure");
     var total = big.length;
     var pushed = false;
@@ -764,24 +767,31 @@
       var i = current();
       dlg.close();
       // 크게 본 사진이 갤러리에서도 보이게 맞춰 둔다
-      var tile = gal.querySelectorAll("figure")[i];
+      if (i === 0) { cover.focus({ preventScroll: true }); return; }
+      var tile = gal.querySelectorAll("figure")[i - 1];
       if (tile) { gal.scrollTo({ left: tile.offsetLeft - gal.offsetLeft, behavior: "auto" }); tile.focus({ preventScroll: true }); }
     };
     var closeViewer = function () {
       if (pushed) { pushed = false; history.back(); } else { shut(); }
     };
 
+    var cover = document.getElementById("coverPhoto");
+    cover.addEventListener("click", function () { openAt(0); });
+    cover.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAt(0); }
+    });
+
     gal.addEventListener("click", function (e) {
       var fig = e.target.closest("figure");
       if (!fig) { return; }
-      openAt(Array.prototype.indexOf.call(gal.querySelectorAll("figure"), fig));
+      openAt(Array.prototype.indexOf.call(gal.querySelectorAll("figure"), fig) + 1);
     });
     gal.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " ") { return; }
       var fig = e.target.closest("figure");
       if (!fig) { return; }
       e.preventDefault();
-      openAt(Array.prototype.indexOf.call(gal.querySelectorAll("figure"), fig));
+      openAt(Array.prototype.indexOf.call(gal.querySelectorAll("figure"), fig) + 1);
     });
 
     document.getElementById("vclose").addEventListener("click", closeViewer);
