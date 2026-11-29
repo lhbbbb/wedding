@@ -100,14 +100,12 @@
   }
   section {
     padding-block: 54px;
-    border-top: 1px solid var(--rule);
     display: flex;
     flex-direction: column;
     gap: 18px;
     align-items: center;
     text-align: center;
   }
-  section:first-of-type { border-top: 0; }
 
   .eyebrow {
     font-family: var(--latin);
@@ -237,14 +235,14 @@
     color: var(--ink-faint);
     padding-bottom: 12px;
   }
-  .cal td { padding: 7px 0; color: var(--ink-soft); }
-  .cal .sun { color: color-mix(in srgb, var(--seal) 70%, var(--ink-soft)); }
+  .cal td { padding: 7px 0; color: var(--ink); }
+  .cal th.sun { color: color-mix(in srgb, var(--seal) 70%, var(--ink-soft)); }
   .cal .day-mark {
     display: inline-grid;
     place-items: center;
     width: 2em; height: 2em;
     border-radius: 50%;
-    background: var(--sky);
+    background: var(--accent);
     color: var(--paper);
     font-weight: 500;
   }
@@ -402,7 +400,6 @@
     font-size: 0.68rem;
     letter-spacing: 0.1em;
     color: var(--ink-faint);
-    border-top: 1px solid var(--rule);
   }
   .note {
     font-size: 0.74rem;
