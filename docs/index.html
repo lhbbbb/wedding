@@ -39,7 +39,8 @@
     --ink:        #182532;   /* 먹 — 푸른빛을 살짝 머금은 */
     --ink-soft:   #566370;   /* 작은 글씨 */
     --ink-faint:  #93a2ae;   /* 선, 보조 */
-    --sky:        #1c74ae;   /* 단락 제목 — 흰 바탕에서 5.1:1 */
+    --accent:     #8b5e3c;   /* 단락 제목·강조 글씨 — 브라운, 흰 바탕에서 5.6:1 */
+    --sky:        #1c74ae;   /* 글씨 외 포인트 면 (달력 날짜, 뱃지) */
     --sky-soft:   #8fcdec;   /* 장식용 옅은 하늘 */
     --seal:       #a4403b;   /* 인장 주사 */
     --rule:       #dce6ee;
@@ -57,6 +58,7 @@
       --ink:        #e6ecf2;
       --ink-soft:   #9aa7b3;
       --ink-faint:  #5e6b76;
+      --accent:     #d2a77f;
       --sky:        #7fc8f0;
       --sky-soft:   #3e7fa3;
       --seal:       #d4756e;
@@ -71,6 +73,7 @@
     --ink:        #e6ecf2;
     --ink-soft:   #9aa7b3;
     --ink-faint:  #5e6b76;
+    --accent:     #d2a77f;
     --sky:        #7fc8f0;
     --sky-soft:   #3e7fa3;
     --seal:       #d4756e;
@@ -111,7 +114,7 @@
     font-size: 0.75rem;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: var(--sky);
+    color: var(--accent);
     margin: 0;
   }
   h2 {
@@ -119,7 +122,7 @@
     font-size: 1.05rem;
     font-weight: 400;
     letter-spacing: 0.22em;
-    color: var(--sky);
+    color: var(--accent);
     margin: 0;
     text-wrap: balance;
   }
@@ -171,7 +174,7 @@
     font-family: var(--latin);
     font-style: italic;
     font-size: 1.5rem;
-    color: var(--sky);
+    color: var(--accent);
     padding: 0 0.35em;
     vertical-align: 0.08em;
   }
@@ -259,7 +262,7 @@
     font-size: 0.85rem;
     color: var(--ink-soft);
   }
-  .dday b { color: var(--sky); font-weight: 500; }
+  .dday b { color: var(--accent); font-weight: 500; }
 
   /* ── 갤러리 ───────────────────────────── */
   .gallery {
@@ -296,7 +299,7 @@
     color: var(--ink-faint);
     font-variant-numeric: tabular-nums;
   }
-  .gcount b { color: var(--sky); font-weight: 400; }
+  .gcount b { color: var(--accent); font-weight: 400; }
 
   /* ── 오시는 길 ─────────────────────────── */
   .venue-name { font-family: var(--kr-serif); font-size: 1.2rem; letter-spacing: 0.06em; }
@@ -349,7 +352,7 @@
     cursor: pointer;
     transition: background .18s, border-color .18s, color .18s;
   }
-  button:hover { border-color: var(--sky); color: var(--sky); }
+  button:hover { border-color: var(--accent); color: var(--accent); }
   button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
   .acct-group { width: 100%; display: flex; flex-direction: column; gap: 10px; }
   details {
