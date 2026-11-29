@@ -330,6 +330,9 @@
     transition: background .18s, border-color .18s, color .18s;
   }
   .btn { display: inline-block; text-decoration: none; line-height: 1.85; }
+  /* 오시는 길 버튼 셋을 좁은 폰에서도 한 줄로 */
+  .btn-row.map-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .btn-row.map-actions > * { padding: 9px 4px; letter-spacing: 0.02em; white-space: nowrap; text-align: center; }
   button:hover, .btn:hover { border-color: var(--accent); color: var(--accent); }
   button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .acct-group { width: 100%; display: flex; flex-direction: column; gap: 10px; }
@@ -583,13 +586,10 @@
     <p class="venue-name">더컨벤션 송파문정 12F 그랜드볼룸홀</p>
     <p class="addr">서울특별시 송파구 송파대로 155 (NH송파농협)<br>02-6418-5000</p>
     <div class="map" id="kmap" role="img" aria-label="더컨벤션 송파문정 위치 지도"><span class="pin"></span><span class="cap">아래 버튼을 누르면 카카오맵에서 위치를 볼 수 있습니다</span></div>
-    <div class="btn-row">
+    <div class="btn-row map-actions">
       <button type="button" data-copy="서울특별시 송파구 송파대로 155 더컨벤션 송파문정" data-label="주소">주소 복사</button>
-      <button type="button" data-copy="02-6418-5000" data-label="예식장 전화번호">예식장 전화</button>
-    </div>
-    <div class="btn-row">
-      <a class="btn" id="kmapView" href="https://map.kakao.com/link/map/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95,37.4839946,127.1227454" target="_blank" rel="noopener">카카오맵으로 보기</a>
-      <a class="btn" href="https://map.kakao.com/link/to/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95,37.4839946,127.1227454" target="_blank" rel="noopener">카카오맵 길찾기</a>
+      <a class="btn" id="kmapView" href="https://map.kakao.com/link/map/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95,37.4839946,127.1227454" target="_blank" rel="noopener">카카오맵 보기</a>
+      <a class="btn" href="https://map.kakao.com/link/to/%EB%8D%94%EC%BB%A8%EB%B2%A4%EC%85%98%20%EC%86%A1%ED%8C%8C%EB%AC%B8%EC%A0%95,37.4839946,127.1227454" target="_blank" rel="noopener">길찾기</a>
     </div>
     <dl class="ways">
       <div class="way"><dt>지하철</dt><dd>8호선 문정역 3번 출구에서 도보 5분</dd></div>
