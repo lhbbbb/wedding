@@ -283,7 +283,9 @@
     background: var(--paper-deep);
     border: 1px solid var(--rule);
     overflow: hidden;
+    cursor: zoom-in;
   }
+  .gallery figure:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .gallery img {
     width: 100%;
     height: 100%;
@@ -423,6 +425,93 @@
     z-index: 20;
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* ── 사진 크게 보기 — 사진에 집중하도록 테마와 무관하게 늘 어두운 바탕 ── */
+  html.viewer-open { overflow: hidden; }
+  .viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0d0b0a;
+    color: #f3ede6;
+    overflow: hidden;
+  }
+  .viewer::backdrop { background: #0d0b0a; }
+  .viewer-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .viewer-track::-webkit-scrollbar { display: none; }
+  .viewer-track figure {
+    flex: 0 0 100%;
+    height: 100%;
+    margin: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    padding-top: calc(56px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  .viewer-track img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .viewer-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+    pointer-events: none;
+  }
+  .viewer-count {
+    font-family: var(--latin);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    font-variant-numeric: tabular-nums;
+    color: #b9ada1;
+  }
+  .viewer-count b { color: #f3ede6; font-weight: 400; }
+  .viewer button {
+    pointer-events: auto;
+    color: #f3ede6;
+    border-color: rgba(243, 237, 230, 0.35);
+    background: rgba(13, 11, 10, 0.45);
+  }
+  .viewer button:hover { color: #ffffff; border-color: #f3ede6; }
+  .viewer button:focus-visible { outline-color: #f3ede6; }
+  .viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    font-family: var(--latin);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .viewer-nav.prev { left: max(12px, env(safe-area-inset-left, 0px)); }
+  .viewer-nav.next { right: max(12px, env(safe-area-inset-right, 0px)); }
+  .viewer-nav:disabled { opacity: 0; pointer-events: none; }
+  @media (hover: none) { .viewer-nav { display: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
@@ -498,19 +587,19 @@
   <section>
     <p class="eyebrow">Gallery</p>
     <div class="gallery" id="gallery" tabindex="0" role="group" aria-label="웨딩 사진 11장 — 좌우로 넘겨 보세요">
-      <figure><img src="photos/01.jpg" alt="웨딩 사진 1" width="900" height="1350" loading="eager"></figure>
-      <figure><img src="photos/02.jpg" alt="웨딩 사진 2" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/03.jpg" alt="웨딩 사진 3" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/04.jpg" alt="웨딩 사진 4" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/05.jpg" alt="웨딩 사진 5" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/06.jpg" alt="웨딩 사진 6" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/07.jpg" alt="웨딩 사진 7" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/08.jpg" alt="웨딩 사진 8" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/09.jpg" alt="웨딩 사진 9" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/10.jpg" alt="웨딩 사진 10" width="900" height="1350" loading="lazy"></figure>
-      <figure><img src="photos/11.jpg" alt="웨딩 사진 11" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 1 크게 보기"><img src="photos/01.jpg" alt="웨딩 사진 1" width="900" height="1350" loading="eager"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 2 크게 보기"><img src="photos/02.jpg" alt="웨딩 사진 2" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 3 크게 보기"><img src="photos/03.jpg" alt="웨딩 사진 3" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 4 크게 보기"><img src="photos/04.jpg" alt="웨딩 사진 4" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 5 크게 보기"><img src="photos/05.jpg" alt="웨딩 사진 5" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 6 크게 보기"><img src="photos/06.jpg" alt="웨딩 사진 6" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 7 크게 보기"><img src="photos/07.jpg" alt="웨딩 사진 7" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 8 크게 보기"><img src="photos/08.jpg" alt="웨딩 사진 8" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 9 크게 보기"><img src="photos/09.jpg" alt="웨딩 사진 9" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 10 크게 보기"><img src="photos/10.jpg" alt="웨딩 사진 10" width="900" height="1350" loading="lazy"></figure>
+      <figure tabindex="0" role="button" aria-label="사진 11 크게 보기"><img src="photos/11.jpg" alt="웨딩 사진 11" width="900" height="1350" loading="lazy"></figure>
     </div>
-    <p class="gcount"><b id="gnow">1</b> / 11 &nbsp;·&nbsp; 옆으로 넘겨 보세요</p>
+    <p class="gcount"><b id="gnow">1</b> / 11 &nbsp;·&nbsp; 누르면 크게 볼 수 있어요</p>
   </section>
 
   <section>
@@ -576,6 +665,28 @@
     DEMO · 실제 인물과 무관한 샘플 청첩장입니다
   </footer>
 </div>
+
+<dialog class="viewer" id="viewer" aria-label="사진 크게 보기">
+  <div class="viewer-track" id="vtrack">
+    <figure><img src="photos/full/01.jpg" alt="웨딩 사진 1" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/02.jpg" alt="웨딩 사진 2" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/03.jpg" alt="웨딩 사진 3" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/04.jpg" alt="웨딩 사진 4" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/05.jpg" alt="웨딩 사진 5" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/06.jpg" alt="웨딩 사진 6" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/07.jpg" alt="웨딩 사진 7" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/08.jpg" alt="웨딩 사진 8" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/09.jpg" alt="웨딩 사진 9" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/10.jpg" alt="웨딩 사진 10" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+    <figure><img src="photos/full/11.jpg" alt="웨딩 사진 11" width="1400" height="2100" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="viewer-bar">
+    <span class="viewer-count"><b id="vnow">1</b> / 11</span>
+    <button type="button" id="vclose">닫기</button>
+  </div>
+  <button type="button" class="viewer-nav prev" id="vprev" aria-label="이전 사진">&lsaquo;</button>
+  <button type="button" class="viewer-nav next" id="vnext" aria-label="다음 사진">&rsaquo;</button>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -644,6 +755,79 @@
       if (gal.dataset.t) { cancelAnimationFrame(+gal.dataset.t); }
       gal.dataset.t = requestAnimationFrame(sync);
     }, { passive: true });
+  }
+
+  // 사진 크게 보기
+  var dlg = document.getElementById("viewer");
+  var vtrack = document.getElementById("vtrack");
+  var vnow = document.getElementById("vnow");
+  var vprev = document.getElementById("vprev");
+  var vnext = document.getElementById("vnext");
+  if (gal && dlg && dlg.showModal && vtrack) {
+    var big = vtrack.querySelectorAll("figure");
+    var total = big.length;
+    var pushed = false;
+    var current = function () {
+      return Math.max(0, Math.min(total - 1, Math.round(vtrack.scrollLeft / vtrack.clientWidth)));
+    };
+    var paint = function () {
+      var i = current();
+      vnow.textContent = i + 1;
+      vprev.disabled = i === 0;
+      vnext.disabled = i === total - 1;
+    };
+    var go = function (i, smooth) {
+      vtrack.scrollTo({ left: i * vtrack.clientWidth, behavior: smooth ? "smooth" : "auto" });
+    };
+    var openAt = function (i) {
+      document.documentElement.classList.add("viewer-open");
+      dlg.showModal();
+      go(i, false);
+      paint();
+      try { history.pushState({ viewer: true }, ""); pushed = true; } catch (e) { pushed = false; }
+      document.getElementById("vclose").focus();
+    };
+    var shut = function () {
+      if (!dlg.open) { return; }
+      var i = current();
+      dlg.close();
+      // 크게 본 사진이 갤러리에서도 보이게 맞춰 둔다
+      var tile = gal.querySelectorAll("figure")[i];
+      if (tile) { gal.scrollTo({ left: tile.offsetLeft - gal.offsetLeft, behavior: "auto" }); tile.focus({ preventScroll: true }); }
+    };
+    var closeViewer = function () {
+      if (pushed) { pushed = false; history.back(); } else { shut(); }
+    };
+
+    gal.addEventListener("click", function (e) {
+      var fig = e.target.closest("figure");
+      if (!fig) { return; }
+      openAt(Array.prototype.indexOf.call(gal.querySelectorAll("figure"), fig));
+    });
+    gal.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") { return; }
+      var fig = e.target.closest("figure");
+      if (!fig) { return; }
+      e.preventDefault();
+      openAt(Array.prototype.indexOf.call(gal.querySelectorAll("figure"), fig));
+    });
+
+    document.getElementById("vclose").addEventListener("click", closeViewer);
+    vprev.addEventListener("click", function () { go(current() - 1, true); });
+    vnext.addEventListener("click", function () { go(current() + 1, true); });
+    vtrack.addEventListener("scroll", function () {
+      if (vtrack.dataset.t) { cancelAnimationFrame(+vtrack.dataset.t); }
+      vtrack.dataset.t = requestAnimationFrame(paint);
+    }, { passive: true });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1, true); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1, true); }
+    });
+    // Esc 와 휴대폰 뒤로 가기 모두 창만 닫는다
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); closeViewer(); });
+    dlg.addEventListener("close", function () { document.documentElement.classList.remove("viewer-open"); });
+    window.addEventListener("popstate", function () { if (dlg.open) { pushed = false; shut(); } });
+    window.addEventListener("resize", function () { if (dlg.open) { go(current(), false); } });
   }
 
   var pad = function (n) { return n < 10 ? "0" + n : "" + n; };

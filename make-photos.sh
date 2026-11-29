@@ -10,7 +10,7 @@ import os, glob
 from PIL import Image, ImageOps
 
 SRC, OUT = "photos-src", "docs/photos"
-os.makedirs(OUT, exist_ok=True)
+os.makedirs(os.path.join(OUT, "full"), exist_ok=True)
 
 def save(src_name, out_name, ratio, width):
     """ratio = 가로/세로. 가운데를 기준으로 잘라 width 폭으로 저장."""
@@ -32,6 +32,7 @@ n = 0
 for p in sorted(glob.glob(os.path.join(SRC, "[0-9][0-9].JPG"))):
     base = os.path.basename(p)
     save(base, base.lower(), 2/3, 900)
+    save(base, "full/" + base.lower(), 2/3, 1400)   # 눌러서 크게 볼 때
     n += 1
 
 total = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.endswith(".jpg"))
