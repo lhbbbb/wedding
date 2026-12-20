@@ -13,7 +13,7 @@ SRC, OUT = "photos-src", "docs/photos"
 os.makedirs(os.path.join(OUT, "full"), exist_ok=True)
 
 # 가운데가 아닌 곳을 기준으로 잘라야 하는 사진 (가로 0~1, 세로 0~1)
-FOCUS = {"11": (0.555, 0.5)}   # 가로 사진 — 두 사람이 가운데 오도록
+FOCUS = {"12": (0.555, 0.5)}   # 가로 사진 — 두 사람이 가운데 오도록
 
 # 확장자 대소문자(.jpg/.JPG/.jpeg)는 가리지 않는다.
 files = {}
